@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - Quiz Game</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/history.css">
+    <link rel="stylesheet" href="css/leaderboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Quiz<span class="nav-logo-accent">Game</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Play</a></li>
+            <li><a href="history.html" class="nav-link">History</a></li>
+            <li><a href="leaderboard.html" class="nav-link active">Leaderboard</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="profile.html" class="nav-link" id="nav-profile-link">Profile</a></li>
+            <li><a href="login.html" class="nav-link" id="nav-login-link">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="container page-container">
+        <div class="page-content">
+            <div class="page-header">
+                <span class="subtitle">Hall of Fame</span>
+                <h1 class="page-title">Leader<span class="title-accent">board</span></h1>
+                <p class="page-description">Top players ranked by average accuracy. Sign in and play to claim your spot!</p>
+            </div>
+
+            <!-- Sort Controls -->
+            <div class="lb-controls">
+                <span class="lb-controls-label">Sort by</span>
+                <div class="lb-sort-group">
+                    <button class="lb-sort-btn active" data-sort="avgAccuracy">Avg Accuracy</button>
+                    <button class="lb-sort-btn" data-sort="bestScore">Best Score</button>
+                    <button class="lb-sort-btn" data-sort="totalGames">Most Games</button>
+                </div>
+            </div>
+
+            <!-- Top 3 Podium -->
+            <div class="lb-podium" id="lb-podium">
+                <!-- Rendered by JS -->
+            </div>
+
+            <!-- Full Rankings Table -->
+            <div class="history-table-container">
+                <div class="history-table-header">
+                    <h3 class="history-table-title">All Players</h3>
+                    <span class="lb-total-players" id="lb-total-players">0 players</span>
+                </div>
+                <div class="table-wrapper">
+                    <table class="history-table" id="lb-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Player</th>
+                                <th>Games</th>
+                                <th>Avg Accuracy</th>
+                                <th>Best Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lb-tbody">
+                        </tbody>
+                    </table>
+                </div>
+                <div id="lb-empty" class="empty-state">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <p class="empty-text">No players yet</p>
+                    <p class="empty-subtext">Sign in and play a quiz to appear on the leaderboard!</p>
+                    <a href="login.html" class="btn btn-primary">Sign In</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/leaderboard.js"></script>
+    <script src="js/nav.js"></script>
+</body>
+</html>

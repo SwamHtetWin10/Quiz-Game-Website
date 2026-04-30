@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Quiz<span class="nav-logo-accent">Game</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-link active">Play</a></li>
+            <li><a href="history.html" class="nav-link">History</a></li>
+            <li><a href="leaderboard.html" class="nav-link">Leaderboard</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="profile.html" class="nav-link" id="nav-profile-link">Profile</a></li>
+            <li><a href="login.html" class="nav-link" id="nav-login-link">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="start-content">
+                <span class="subtitle">Test Your Knowledge</span>
+                <h1 class="title">Quiz<span class="title-accent">Game</span></h1>
+                <p class="description">Challenge yourself with questions across various topics. Select a category and difficulty to begin.</p>
+                
+                <div class="options">
+                    <div class="option-group">
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option value="general">General Knowledge</option>
+                            <option value="science">Science</option>
+                            <option value="history">History</option>
+                            <option value="geography">Geography</option>
+                            <option value="technology">Technology</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label for="difficulty">Difficulty</label>
+                        <select id="difficulty">
+                            <option value="easy">Easy</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button id="start-btn" class="btn btn-primary">Start Quiz</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="progress-info">
+                    <span class="question-counter">Question <span id="current-q">1</span>/<span id="total-q">10</span></span>
+                    <span class="category-badge" id="current-category">General</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="quiz-content">
+                <h2 id="question-text" class="question-text">Loading question...</h2>
+                
+                <div id="options-container" class="options-grid">
+                    <!-- Options will be inserted here -->
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <div class="score-display">
+                    <span class="score-label">Score</span>
+                    <span id="score" class="score-value">0</span>
+                </div>
+                <button id="next-btn" class="btn btn-secondary" disabled>Next</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <div class="result-content">
+                <div class="result-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                
+                <span class="subtitle">Quiz Completed</span>
+                <h2 class="result-title">Your Results</h2>
+                
+                <div class="score-circle">
+                    <span id="final-score" class="final-score">0</span>
+                    <span class="score-total">/ 10</span>
+                </div>
+                
+                <p id="result-message" class="result-message">Great job!</p>
+                
+                <div class="result-stats">
+                    <div class="stat">
+                        <span class="stat-label">Correct</span>
+                        <span id="correct-count" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Accuracy</span>
+                        <span id="accuracy" class="stat-value">0%</span>
+                    </div>
+                </div>
+                
+                <div class="result-actions">
+                    <button id="review-btn" class="btn btn-secondary">Review Answers</button>
+                    <button id="restart-btn" class="btn btn-primary">Play Again</button>
+                    <button id="home-btn" class="btn btn-outline">Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Answers Modal -->
+    <div id="review-modal" class="review-modal">
+        <div class="review-modal-backdrop" id="review-backdrop"></div>
+        <div class="review-modal-panel">
+            <div class="review-modal-header">
+                <div>
+                    <span class="subtitle">Quiz Summary</span>
+                    <h2 class="review-modal-title">Answer <span class="title-accent">Review</span></h2>
+                </div>
+                <button class="review-close-btn" id="review-close-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="review-modal-body" id="review-body">
+                <!-- Review cards inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/sound.js"></script>
+    <script src="js/questions.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/nav.js"></script>
+</body>
+</html>

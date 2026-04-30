@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Quiz Game</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Quiz<span class="nav-logo-accent">Game</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Play</a></li>
+            <li><a href="history.html" class="nav-link">History</a></li>
+            <li><a href="leaderboard.html" class="nav-link">Leaderboard</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="profile.html" class="nav-link active" id="nav-profile-link">Profile</a></li>
+            <li><a href="login.html" class="nav-link" id="nav-login-link">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Not Logged In State -->
+    <div class="container page-container" id="not-logged-in" style="display:none">
+        <div class="auth-prompt">
+            <div class="auth-prompt-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+            </div>
+            <span class="subtitle">Access Required</span>
+            <h2 class="auth-prompt-title">Sign In to View <span class="title-accent">Profile</span></h2>
+            <p class="auth-prompt-desc">Create an account or sign in to track your progress and view your stats.</p>
+            <a href="login.html" class="btn btn-primary">Sign In</a>
+        </div>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="container page-container" id="profile-content" style="display:none">
+        <div class="page-content">
+
+            <!-- Profile Hero -->
+            <div class="profile-hero">
+                <div class="profile-avatar-wrap">
+                    <div class="profile-avatar" id="profile-avatar">?</div>
+                    <button class="avatar-edit-btn" id="avatar-edit-btn" title="Change avatar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="profile-info">
+                    <h1 class="profile-name" id="profile-name">—</h1>
+                    <p class="profile-email" id="profile-email">—</p>
+                    <span class="profile-member-since" id="profile-member-since">Member since —</span>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn btn-outline btn-small" id="edit-profile-btn">Edit Profile</button>
+                    <button class="btn btn-outline btn-small" id="logout-btn">Sign Out</button>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="profile-stats-grid">
+                <div class="profile-stat-card">
+                    <div class="profile-stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M2 12h20"/>
+                        </svg>
+                    </div>
+                    <span class="profile-stat-value" id="stat-games">0</span>
+                    <span class="profile-stat-label">Games Played</span>
+                </div>
+                <div class="profile-stat-card">
+                    <div class="profile-stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <span class="profile-stat-value" id="stat-avg">0%</span>
+                    <span class="profile-stat-label">Avg Accuracy</span>
+                </div>
+                <div class="profile-stat-card">
+                    <div class="profile-stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8.56 2.9A7 7 0 0119 9v4l3 3H2l3-3V9a7 7 0 014.56-6.1"/>
+                            <path d="M12 22a2 2 0 01-2-2h4a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <span class="profile-stat-value" id="stat-best">0/10</span>
+                    <span class="profile-stat-label">Best Score</span>
+                </div>
+                <div class="profile-stat-card">
+                    <div class="profile-stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <span class="profile-stat-value" id="stat-correct">0</span>
+                    <span class="profile-stat-label">Total Correct</span>
+                </div>
+            </div>
+
+            <!-- Favourite Category -->
+            <div class="profile-section">
+                <div class="profile-section-header">
+                    <h3 class="profile-section-title">Favourite Category</h3>
+                </div>
+                <div class="fav-category-card" id="fav-category-card">
+                    <div class="fav-category-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 8v4l3 3"/>
+                        </svg>
+                    </div>
+                    <div class="fav-category-info">
+                        <span class="fav-category-name" id="fav-category-name">No games yet</span>
+                        <span class="fav-category-sub" id="fav-category-sub">Play a quiz to get started</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Games -->
+            <div class="profile-section">
+                <div class="profile-section-header">
+                    <h3 class="profile-section-title">Recent Games</h3>
+                    <a href="history.html" class="profile-section-link">View All</a>
+                </div>
+                <div id="recent-games-list" class="recent-games-list">
+                    <div class="empty-state active">
+                        <div class="empty-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <p class="empty-text">No games yet</p>
+                        <p class="empty-subtext">Start a quiz to see your history here!</p>
+                        <a href="index.html" class="btn btn-primary">Play Now</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-modal" class="review-modal">
+        <div class="review-modal-backdrop" id="edit-backdrop"></div>
+        <div class="review-modal-panel edit-modal-panel">
+            <div class="review-modal-header">
+                <div>
+                    <span class="subtitle">Account Settings</span>
+                    <h2 class="review-modal-title">Edit <span class="title-accent">Profile</span></h2>
+                </div>
+                <button class="review-close-btn" id="edit-close-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="review-modal-body edit-modal-body">
+                <div class="form-group">
+                    <label for="edit-name">Display Name</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <input type="text" id="edit-name" placeholder="Your name" autocomplete="off">
+                    </div>
+                </div>
+
+                <!-- Avatar Picker -->
+                <div class="form-group">
+                    <label>Avatar</label>
+                    <div class="avatar-picker" id="avatar-picker">
+                        <!-- Emoji avatars inserted by JS -->
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-full" id="save-profile-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/profile.js"></script>
+    <script src="js/nav.js"></script>
+</body>
+</html>
